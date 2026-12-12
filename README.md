@@ -18,6 +18,8 @@ macOS 上的 IPA 批量注入工具，提供普通注入与 HBB 注入页面。
 
 默认排序按实际依赖关系处理：`wcplugins` 最先，公共库和提供方插件早于引用者，`ATQView` 靠后，`WCRefine` 最后。AI 排序也会遵守这些已知约束。
 
+导入插件文件夹时会同时读取外层 dylib 和文件夹内的 DEB，兼容传统路径与 rootless `var/jb` 结构。`xiaoweiNSE` 属于通知扩展，导入后默认停用。
+
 ## 系统要求
 
 - Apple 芯片 Mac（M 系列），不支持 Intel Mac。
