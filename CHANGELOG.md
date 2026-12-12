@@ -2,6 +2,14 @@
 
 本记录按现存项目对话及代码整理。早期项目没有保留 Git 提交历史，以下按功能迭代归纳，不能视为完整逐次发布记录；无法核实的早期日期和版本号未标注。
 
+## 2026-12-12：小微通知扩展注入
+
+- 新增“小微通知”独立页面，可选择微信 IPA 和 `xiaoweiNSE.dylib`、ZIP 或 DEB。
+- 插件放入主包 Frameworks，只在 `WeChatNotificationServiceExtension.appex` 主程序添加 `@rpath/xiaoweiNSE.dylib` 加载命令。
+- 微信主程序不会加载 `xiaoweiNSE`，避免把通知扩展插件错误注入主应用。
+- 自动检查扩展 `@rpath`、ARM64 架构和可执行权限；输出 IPA 仍需重新签名，并应保留通知扩展的 App Group 权限。
+- 已使用微信 8.0.81 和实际小微助手 DEB 完成文件级端到端验证。
+
 ## 2026-12-12：DEB 文件夹导入修复
 
 - 导入整个插件文件夹时，会继续展开文件夹内的 DEB，不再只收集外层 dylib。
