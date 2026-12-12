@@ -22,6 +22,8 @@ macOS 上的 IPA 批量注入工具，提供普通注入与 HBB 注入页面。
 
 需要通知隐藏、伪装、头像附件或备注铃声时，可在“小微通知”页面单独注入 `xiaoweiNSE`。该功能只修改 `WeChatNotificationServiceExtension.appex`，不会把插件加载到微信主程序。
 
+小微通知页面支持直接选择小微助手 DEB，自动提取 `xiaoweiNSE.dylib`；也支持一次多选多个微信 IPA，批量生成待重签文件。
+
 ## 系统要求
 
 - Apple 芯片 Mac（M 系列），不支持 Intel Mac。
