@@ -2,6 +2,12 @@
 
 本记录按现存项目对话及代码整理。早期项目没有保留 Git 提交历史，以下按功能迭代归纳，不能视为完整逐次发布记录；无法核实的早期日期和版本号未标注。
 
+## 2026-12-14：修复插件拖拽导入
+
+- 普通注入的拖拽入口改为直接读取 Finder 提供的 `fileURL`，兼容 DEB、dylib、ZIP 和插件文件夹。
+- 拖入 DEB 后与“导入插件”按钮共用同一套解包和去重逻辑。
+- 无法取得本地文件路径时会在日志中提示，不再静默无反应。
+
 ## 2026-12-13：普通注入 DEB 导入稳定化
 
 - 普通注入的插件选择器明确允许普通文件，避免系统对 `.deb` 动态文件类型的过滤差异。
@@ -17,14 +23,13 @@
 ## 2026-12-13：小微通知批量注入（已移除）
 
 - “小微通知”页面支持一次选择多个微信 IPA。
-- 单个 IPA 可指定输出文件；多个 IPA 选择输出文件夹后自动按原文件名分别生成待重签 IPA。
-- 批量处理采用串行方式，单个失败不会中断后续任务，并汇总成功与失败数量。
-- 插件入口支持小微助手 DEB、`xiaoweiNSE.dylib` 或 ZIP；选择 DEB 时自动提取 `xiaoweiNSE.dylib`。
+- 批量处理采用串行方式，单个失败不会中断后续任务。
+- 插件入口支持小微助手 DEB、`xiaoweiNSE.dylib` 或 ZIP。
 
 ## 2026-12-12：小微通知扩展注入（已移除）
 
 - 新增“小微通知”独立页面，可选择微信 IPA 和 `xiaoweiNSE.dylib`、ZIP 或 DEB。
-- 插件放入主包 Frameworks，只在 `WeChatNotificationServiceExtension.appex` 主程序添加 `@rpath/xiaoweiNSE.dylib` 加载命令。
+- 插件放入主包 Frameworks，只在 `WeChatNotificationServiceExtension.appex` 主程序添加加载命令。
 - 微信主程序不会加载 `xiaoweiNSE`。
 
 ## 2026-12-12：DEB 文件夹导入修复
@@ -32,7 +37,7 @@
 - 导入整个插件文件夹时，会继续展开文件夹内的 DEB，不再只收集外层 dylib。
 - 同时支持 rootless `var/jb/...` 和传统 `Library/MobileSubstrate/DynamicLibraries` 路径，以及单个 DEB 内的多个 dylib。
 - 已用实际插件文件夹验证 `WeChatNeo`、`xiaowei` 和 `xiaoweiNSE` 均能被识别。
-- `xiaoweiNSE` 默认停用，避免它被误注入微信主程序；`xiaowei` 按依赖顺序排在 `WCCC` 之后、`ATQView` 之前。
+- `xiaoweiNSE` 默认停用，`xiaowei` 按依赖顺序排在 `WCCC` 之后、`ATQView` 之前。
 
 ## 2026-12-12：依赖安全排序
 
@@ -46,7 +51,7 @@
 
 - HBB 注入可选择生成单个 IPA，或一次生成官替、wx、mm、qy 四个 IPA。
 - 四包模式分别设置主应用标识，并调整关联扩展标识和本地化显示名称；输出仍需重新签名。
-- 批量制作按原文件名及包标识识别官替、qy、wx、mm，输出名称增加对应后缀；识别带版本号的液态玻璃插件。
+- 批量制作按原文件名及包标识识别官替、qy、wx、mm，输出名称增加对应后缀。
 - 公开版不自动导入本机 Codex++ AI 配置，AI 功能需用户自行配置。
 
 ## 2026-12-03 至 2026-12-04：HBB 注入与公开分享
