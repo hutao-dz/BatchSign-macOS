@@ -20,7 +20,7 @@ macOS 上的 IPA 批量注入工具，提供普通注入与 HBB 注入页面。
 
 导入插件文件夹时会同时读取外层 dylib 和文件夹内的 DEB，兼容传统路径与 rootless `var/jb` 结构。`xiaoweiNSE` 属于通知扩展，导入后默认停用。
 
-普通注入也可以直接选择小微助手 DEB；工具会导入启用的 `xiaowei`，并忽略 DEB 内 `pkgmirror` 产生的重复 dylib。
+普通注入可以点击“导入插件”选择小微助手 DEB，也可以直接把 DEB 拖入插件列表。工具会导入启用的 `xiaowei`，并忽略 DEB 内 `pkgmirror` 产生的重复 dylib。
 
 ## 系统要求
 
