@@ -10,7 +10,7 @@ macOS 上的 IPA 批量处理与注入工具。当前公开发行版 0.2.0 使�
 
 ## 下载
 
-在本仓库的 Releases 页面下载 Apple 芯片公开版 ZIP，解压后将“批量签名.app”拖入“应用程序”。压缩包内只有 App 和安装说明，不包含源码、个人插件或个人 AI 设置。
+[下载最新 Apple 芯片公开版](https://github.com/hutao-dz/BatchSign-macOS/releases/latest)，解压后将“批量签名.app”拖入“应用程序”。压缩包内只有 App 和安装说明，不包含源码、个人插件或个人 AI 设置。
 
 功能更新见 [更新日志](CHANGELOG.md)，从终端脚本到可视化应用的对话与迭代摘要见 [项目发展记录](HISTORY.md)。本仓库仅提供应用发行包和说明，不包含源码。
 
